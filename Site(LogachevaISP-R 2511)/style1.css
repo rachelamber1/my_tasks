@@ -72,9 +72,16 @@ button {
     font-size: 15px;
     font-weight: 700;
     cursor: pointer;
+    transition: background-color 200ms ease;
 }
-button:hover {
+button:hover,
+button:focus-visible {
     background-color: #a690d8;
+    outline: 3px solid #d3b671;
+    outline-offset: 3px;
+}
+button:active {
+    transform: scale(0.98);
 }
 main > a {
     display: block;
@@ -82,4 +89,22 @@ main > a {
     text-align: center;
     margin-top: 15px;
     color: #1f4a7a;
+    transition: background-color 200ms ease;
+    padding: 4px 8px;
+    border-radius: 6px;
+}
+main > a:hover,
+main > a:focus-visible {
+    background-color: #F2F0FF;
+    outline: 3px solid #d3b671;
+    outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+    button,
+    main > a {
+        transition: none;
+    }
+    button:active {
+        transform: none;
+    }
 }
