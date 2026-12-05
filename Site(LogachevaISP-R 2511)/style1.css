@@ -108,3 +108,23 @@ main > a:focus-visible {
         transform: none;
     }
 }
+@keyframes button-accent {
+    0% {
+        box-shadow: 0 0 0 0 #d3b671;
+    }
+    100% {
+        box-shadow: 0 0 0 4px #d3b671;
+    }
+}
+button {
+    animation-fill-mode: both;
+}
+button:hover,
+button:focus-visible {
+    animation: button-accent 200ms ease forwards;
+}
+@media (prefers-reduced-motion: reduce) {
+    button {
+        animation: none;
+    }
+}

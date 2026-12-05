@@ -160,7 +160,8 @@ ol {
     display: flex;
     flex-direction: column;
     gap: 4px;
-    padding-left: 25px;
+    padding-left: 10px;
+    list-style-position: inside;
 }
 ul li:first-child {
     color: red;
@@ -173,7 +174,7 @@ ul li:nth-child(2) {
 table {
     width: 100%;
     border-collapse: collapse;
-    background-color: #FFE4E1;
+    background-color: #fffaf9;
     border: 1px solid;
     border-radius: 8px;
     overflow: hidden;
@@ -411,6 +412,13 @@ footer p {
     height: auto;
     object-fit: contain;
     border-radius: 8px;
+    transition: transform 180ms ease, box-shadow 180ms ease;
+}
+.info-image:hover img,
+.info-image:focus-within img {
+    transform: scale(1.03); 
+    box-shadow: 0 8px 20px #0003;
+    outline: 3px solid #d3b671;
 }
 .info-image figcaption {
     font-size: 13px;
@@ -593,5 +601,126 @@ footer p {
     }
     .gallery figure:hover img {
         transform: scale(1.03);
+    }
+}
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes accent {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.04);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+@keyframes underline {
+    from {
+        width: 0;
+    }
+    to {
+        width: 100%;
+    }
+}
+
+@keyframes button-accent {
+    0% {
+        box-shadow: 0 0 0 0 #d3b671;
+    }
+    100% {
+        box-shadow: 0 0 0 4px #d3b671;
+    }
+}
+.personal {
+    animation: appear 500ms ease-out both;
+}
+.personal-text h2 {
+    animation: accent 800ms ease 2;
+}
+.menu a {
+    position: relative;
+}
+.menu a::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 2px;
+    background-color: #d3b671;
+    width: 0;
+    transition: width 200ms ease;
+}
+.menu a:hover::after,
+.menu a:focus-visible::after {
+    animation: underline 200ms ease forwards;
+}
+.video-section, 
+#playlist {
+    animation: appear 500ms ease-out 300ms both;
+}
+.interest-card {
+    animation: appear 500ms ease-out both;
+}
+.interest-card:nth-child(1) {
+    animation-delay: 0ms;
+}
+.interest-card:nth-child(2) {
+    animation-delay: 150ms;
+}
+.interest-card:nth-child(3) {
+    animation-delay: 300ms;
+}
+.interest-card:nth-child(4) {
+    animation-delay: 450ms;
+}
+.interest-card:nth-child(5) {
+    animation-delay: 600ms;
+}
+.interest-card:nth-child(6) {
+    animation-delay: 750ms;
+}
+button {
+    animation-fill-mode: both;
+}
+button:hover,
+button:focus-visible {
+    animation: button-accent 200ms ease forwards;
+}
+@media (prefers-reduced-motion: reduce) {
+    .personal,
+    .personal-text h2,
+    .interest-card,
+    button {
+        animation: none;
+    }
+    .menu a::after {
+        transition: none;
+        animation: none;
+        width: 0;
+    }
+}
+@keyframes float {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+    100% { transform: translateY(0); }
+}
+.info-image {
+    animation: float 3s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+    .info-image {
+        animation: none;
     }
 }
